@@ -1,29 +1,20 @@
-import "dotenv/config";
+import { createGroqClient, defaultModel, publicError } from './server.mjs';
 
-const key = process.env.GROQ_API_KEY?.trim();
-
-if (!key) {
-  console.log("API KEY NOT FOUND");
-  process.exit(1);
-}
-
-const response = await fetch(
-  "https://api.groq.com/openai/v1/models",
-  {
-    headers: {
-      Authorization: `Bearer ${key}`
-    }
-  }
-);
-
-console.log("HTTP STATUS:", response.status);
-
-const result = await response.json();
-
-if (response.ok) {
-  console.log("AVAILABLE MODELS:");
-  console.log(result.data.map(model => model.id).join("\n"));
+const client = createGroqClient();
+if (!client) {
+  console.error('کلید GROQ_API_KEY در فایل .env تنظیم نشده است.');
+  process.exitCode = 1;
 } else {
-  console.log("ERROR:");
-  console.log(result);
+  try {
+    const { data } = await client.models.list();
+    const ids = data.map(({ id }) => id);
+    console.log('مدل‌های در دسترس', ids.join('\n'));
+    if (!ids.includes(defaultModel)) {
+      console.error('مدل پیش‌فرض در فهرست نیست', defaultModel);
+      process.exitCode = 1;
+    }
+  } catch (error) {
+    console.error(publicError(error).message);
+    process.exitCode = 1;
+  }
 }

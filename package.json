@@ -1,17 +1,26 @@
 {
   "name": "idoc-project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "iDoc Persian chat with local Qwen and Groq streaming",
+  "private": true,
+  "main": "server.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "setup:local": "node setup-local.mjs",
+    "check:groq": "node check.mjs",
+    "test:groq": "node test.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource-variable/vazirmatn": "^6.0.0",
     "dotenv": "^18.0.10",
-    "groq-sdk": "^1.6.0"
+    "groq-sdk": "^1.6.0",
+    "markdown-it": "^15.2.1",
+    "node-llama-cpp": "3.22.5"
   }
 }
